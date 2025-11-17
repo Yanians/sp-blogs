@@ -1,5 +1,6 @@
 .env/
 node_modules/
+node_modules.rar
 # ignore all node)modules inside packages subfolder
 packages/*/node_modules/ 
 npm-debug.log*
