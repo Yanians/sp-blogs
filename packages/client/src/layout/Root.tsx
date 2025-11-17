@@ -84,7 +84,7 @@ const Main = styled('div')(({theme})=>({
              top: "4rem",
              width:'auto',
             //  headerMagnetEnabled:true,
-          }
+          },
         },
   }
 }

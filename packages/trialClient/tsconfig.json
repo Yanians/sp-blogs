@@ -1,0 +1,25 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+   "allowJs": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    // "noUnusedLocals": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+  },
+  "include": [
+      "src",
+      "*.ts",
+      "*.tsx",
+      "src/utils",
+      "src/layout",
+      "src/components",
+      "src/**/*.ts",
+      "src/**/*.tsx",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx"
+    ]
+}

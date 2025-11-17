@@ -6,8 +6,8 @@ exports.passportFacebookCallbackHandler = passportFacebookCallbackHandler;
 const tslib_1 = require("tslib");
 const passport_1 = tslib_1.__importDefault(require("passport"));
 const auth_1 = require("./auth");
-// import dotenv from 'dotenv';
-// dotenv.config({path:'../.env.local'});
+const dotenv_1 = tslib_1.__importDefault(require("dotenv"));
+dotenv_1.default.config({ path: '../.env.local' });
 function transformUserForClient(user) {
     return {
         name: user.name,

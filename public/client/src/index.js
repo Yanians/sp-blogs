@@ -35,17 +35,31 @@ const jsx = (0, jsx_runtime_1.jsx)(react_1.default.StrictMode, { children: (0, j
 if (root) {
     if (root.hasChildNodes()) {
         console.log('🚀 SSR scripts');
-        react_1.default.startTransition(() => {
-            (0, client_1.hydrateRoot)(root, jsx);
-        });
+        // React.startTransition(()=>{
+        //     hydrateRoot(root, jsx);
+        // })
     }
     else {
-        console.log('🚀 CSR scripts');
+        console.log('🚀 SSR scripts finished');
         console.log('first element inside body tag ', document.body.firstElementChild);
+        //  React.startTransition(()=>{
+        //     hydrateRoot(root, jsx);
+        // })
         const roots = (0, client_1.createRoot)(root);
         roots.render(jsx);
     }
 }
 else {
     console.log('This page is from Client');
+}
+if (module.hot) {
+    module.hot.accept();
+}
+if (module.hot) {
+    module.hot.addStatusHandler(status => {
+        if (status === 'abort' || status === 'fail') {
+            console.warn('[HMR] Full reload triggered.');
+            window.location.reload();
+        }
+    });
 }

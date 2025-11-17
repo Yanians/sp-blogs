@@ -10,7 +10,6 @@ tags: ['3D']
 <ul><li>
 <p class="description">
 
-
   # This article was sponsored by WRLD 3D. Thank you for supporting the partners who make SitePoint possible.
 
  - **The following takes place between 7:00am and 8:00am, on Christmas Eve. Events occur in real time.**

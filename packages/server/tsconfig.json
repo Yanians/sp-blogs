@@ -1,5 +1,5 @@
 /**
-** DO NOT MODIFY CONFIGURATION HERE THIS IS STABLE UNLESS YOU ARE AUTHORIZED
+** DO NOT MODIFY CONFIGURATION HERE THIS IS A FIRM SETUP UNLESS YOU ARE AUTHORIZED
 **/
 
 {
@@ -10,14 +10,14 @@
     "baseUrl": "../../",     // Output to root/dist/server
      "target": "ES2020",
     "jsx": "react-jsx",
-    "module": "CommonJS",
+    "module": "CommonJS", //server specific used
      "forceConsistentCasingInFileNames": true,
       "noEmit": false, // ✅ Ensure files are emitted
       "strict": true,
     "esModuleInterop": true,
     "allowJs": true,
      "skipLibCheck": true,
-    "moduleResolution": "node",
+    "moduleResolution": "node", // server specific used
     "resolveJsonModule": true,
      "paths": {
       "@client/*": ["packages/client/src/*"],
@@ -27,13 +27,17 @@
   },
   "include": [
     "src",                                  // server/src
-    "../../packages/client/src"             // include client code
+    "../../packages/client/src",
+    "../../packages/extractorfile", 
+    "../../portfolio/src/portfolio", 
+    "../../portfolio/src/index.tsx", // include client code
   ],
   "exclude": [
     "node_modules",
     "**/*.test.ts",
     "**/*.test.tsx",
     "**/__tests__",
+    "../../packages/webpack-setup/*",
       "../../packages/client/src/**/*.test.tsx",
     "../../packages/client/src/**/*.test.ts",
     "../../packages/client/**/__tests__",
@@ -41,70 +45,3 @@
     "../../public/build"
   ]
 }
-
-
-// {
-//     "extends": "../../tsconfig.json",
-//   "compilerOptions": {
-//     "rootDir": "../../",
-//     "outDir": "../../dist/server",
-//     "target": "ES2020",
-//     "jsx": "react-jsx",
-//     "module": "CommonJS",
-//      "forceConsistentCasingInFileNames": true,
-//     "skipLibCheck": true,
-//     "baseUrl": "../../", 
-//     "strict": true,
-//     "esModuleInterop": true,
-//     "allowJs": true,
-//     "moduleResolution": "node",
-//     "resolveJsonModule": true,
-//      "paths": {
-//       "@client/*": ["packages/client/src/*"],
-//       "@server/*": ["packages/server/src/*"]
-//     },
-//      "types": ["jest"]
-//   },
-//   "include": [  
-//     "src",                                  // server/src
-//     "../../packages/client/src",
-//   ],
-//   "exclude": [
-//     "node_modules", 
-//     "../../packages/client/**/*.test.ts",
-//     "../../packages/client/**/*.test.tsx",
-//     "dist",]
-// }
-
-// {
-//   "extends": "../../tsconfig.json",
-//   "compilerOptions": {
-//     "baseUrl": ".",
-//     "rootDir":"../../",
-//     "outDir": "./dist/types",
-//     "noEmit": false,
-//     "allowSyntheticDefaultImports": true,
-//     // "allowImportingTsExtensions": true,
-//     // "importHelpers": true,
-//     "skipLibCheck": true,
-//     "esModuleInterop": true,
-//     "typeRoots": ["node_modules/@types"],
-//     "paths": {
-//       "@reduxsrc/*": ["packages/client/src/redux/reducers/*"],
-//       "@treasury/*": ["../../src/mui-treasury/layout-core-v5/*"],
-//       "@lib/*": ["../client/src/client/src/components/lib/*"],
-//       "@extrator/*": ["../extractorfile/*"],
-//     }
-//   },
-//   "include": [
-//     "src",
-//   ],
-//   "exclude": [
-//     "node_modules",
-//     "**/*mui-treasury",
-//   //  "**/*paths.js",
-//    "**/*getUrlOrPath.js",   
-//    "../client/src/mui-treasury/*",
-//    "**/*src/mui-treasury/*",
-//   ]
-// }

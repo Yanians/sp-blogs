@@ -23,6 +23,7 @@ const root = document.getElementById("root")!;
                     <BrowserRouter> 
                      <ScrollToTop />
                       {/* <ScrollRestoration /> */}
+                      {/* @ts-ignore */}
                        <App sSrData={window.__PRELOADED_STATE__} nonce={nonce} />
                     </BrowserRouter>        
                   </Provider> 
@@ -46,18 +47,33 @@ const root = document.getElementById("root")!;
 
 /***** THIS IS USED IN DEVELOPMENT */
 if(root){
-    if(root.hasChildNodes()){
-       console.log('🚀 SSR scripts');
-      React.startTransition(()=>{
-          hydrateRoot(root, jsx);
-      })
-    } 
-    else {
-      console.log('🚀 CSR scripts');
-      console.log('first element inside body tag ',document.body.firstElementChild)
-      const roots = createRoot(root!);
-      roots.render(jsx);
-    }
+        if(root.hasChildNodes()){
+          console.log('🚀 SSR scripts');
+          // React.startTransition(()=>{
+          //     hydrateRoot(root, jsx);
+          // })
+        } else {
+          console.log('🚀 SSR scripts finished');
+          console.log('first element inside body tag ',document.body.firstElementChild)
+          //  React.startTransition(()=>{
+          //     hydrateRoot(root, jsx);
+          // })
+          const roots = createRoot(root!);
+                roots.render(jsx);
+      }
   } else {
       console.log('This page is from Client');
   }  
+
+  if (module.hot) {
+      module.hot.accept();
+   }
+
+  if (module.hot) {
+    module.hot.addStatusHandler(status => {
+      if (status === 'abort' || status === 'fail') {
+        console.warn('[HMR] Full reload triggered.');
+          window.location.reload();
+      }
+    });
+  }

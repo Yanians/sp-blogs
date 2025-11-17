@@ -65,9 +65,9 @@ function GettingStarted(props:any){
     const { blogsId, title, } = useParams();
     const location = useLocation();
     const Navigate = useNavigate();
-    const { token } = UseAuth()
+    const { token } = UseAuth(); // not implemented yet
     const stored:any[] = [];
-
+// console.log('updated hot reload auto refresh initiated...')
     const [state, setState] = React.useState<[key:string] | COUNTPROPS>({
        counting:[sSrData?.map((item:any)=>item = stored.push(item.title))],
     }) as COUNTPROPS as any;
@@ -82,7 +82,7 @@ function GettingStarted(props:any){
        if(blogsId){
           return <Outlet />
        } else if(location.pathname === `/blogs/${title}/searchId`){
-           console.log('TRUE============================')
+           console.log('this is a child routes: ',location.pathname);
           return <Outlet />
        } 
 
@@ -101,7 +101,16 @@ function GettingStarted(props:any){
                 }} 
                 component={'div'} 
                 >
-                    {sSrData?.map((content:{authors:any[],tags:any,image:string,title:string,description:string},index: React.Key)=>(
+                    {sSrData?.map(
+                      (
+                        content:{
+                          authors:any[],
+                          tags:any,
+                          image:string,
+                          title:string,
+                          description:string
+                        },
+                        index: React.Key)=>(
                       <>
                          <div key={index}>
                         <Divider component={'div'} variant='middle' orientation='horizontal' sx={{pt:1,}}/>
@@ -114,7 +123,7 @@ function GettingStarted(props:any){
                                   <Divider component={'div'} variant='middle' orientation='horizontal' sx={{pt:1,}}/>
                                <Stack direction={"column"} spacing={smDown ? 1 : 2 } sx={{pt:smDown ? 1 : 2}}> 
                                   <ModifiedButton condition='button' className='link-tags'
-                                  to="#"
+                                  to="!#"
                                   onClick={()=> handleClick(`${slugify(content.title)}/searchId`)}
                                   color="primary"
                                    sx={{

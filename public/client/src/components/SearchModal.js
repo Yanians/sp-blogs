@@ -22,6 +22,7 @@ const SearchModal = ({ open, onClose }) => {
     const [allPosts, setAllPosts] = (0, react_1.useState)([]);
     const navigate = (0, react_router_dom_1.useNavigate)();
     (0, react_1.useEffect)(() => {
+        //@ts-ignore
         const data = window.__PRELOADED_STATE__ || [];
         setAllPosts(data);
     }, []);

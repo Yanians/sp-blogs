@@ -1,0 +1,13 @@
+
+@font-face {
+  font-family:'MyFont';
+  src: url('./MaterialIcons-Regular.woff2') format('woff2'),
+    url('./MaterialIcons-Regular.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+}
+
+.hello {
+    color:red;
+    background:url('../../client/public/static/images/backgrounds/bloggers-markdown.jpg');
+}

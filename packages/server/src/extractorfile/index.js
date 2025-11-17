@@ -11,7 +11,7 @@ import {
     removeFrontmatter,
     renderMarkdown,
     renderInline, 
-} from './parseMarkDown.js';
+} from './parseMarkDown.mjs';
 
 import prepareMarkdown from './prepareMarkdown.js';
 // import data,{ getAllBlogPost } from './loader.mjs';

@@ -1,0 +1,322 @@
+
+const webpack = require('webpack');
+const path = require("path");
+const TerserPlugin = require("terser-webpack-plugin");
+const fs = require('fs');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const { CleanWebpackPlugin } = require('clean-webpack-plugin');
+const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
+const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin');
+const CompressionPlugin = require("compression-webpack-plugin");
+const  getBrowserTargets = require('../../getBrowserTarget');
+
+const modules = require('./modules');
+const aliases = require('./webpack.aliases');
+// const ESLintPlugin = require('eslint-webpack-plugin');
+const workspaceRoot = path.join(process.cwd(),'./src/blog/mdfiles');
+const getClientEnvironment = require('./environment')
+const paths = require('./configEnv');
+const ImageMinimizerPlugin = require('image-minimizer-webpack-plugin')
+
+const env = getClientEnvironment(paths.publicUrlOrPath.slice(0, -1));
+
+const useTypeScript = fs.existsSync(paths.appTsConfig);
+
+const shouldUseSourceMap = process.env.GENERATE_SOURCEMAP !== 'false';
+
+const imageInlineSizeLimit = parseInt(
+  process.env.IMAGE_INLINE_SIZE_LIMIT || '10000'
+);
+
+const createEnvironmentHash = require('./createHash');
+const { PassThrough } = require('stream');
+
+module.exports = function(webpackEnv) {
+console.log('[DEBUG] appIndex:', paths.appIndex);
+console.log(webpackEnv)
+console.log('[DEBUG] exists:', fs.existsSync(paths.appIndex));
+const isProduction = webpackEnv === 'production';
+  return {
+    context:paths.clientSrc, // ensures all relative paths work from 'packages/client'
+      target:["browserslist"],
+       stats: 'errors-warnings',
+        mode: webpackEnv === 'production' ? 'production' : 'development',
+     devtool: isProduction ? 'source-map' : 'cheap-module-source-map',
+       entry:paths.appIndex.replace(/\.tsx?$/, ''),
+      experiments: {
+        outputModule: false,
+      },
+
+   output: {
+      filename: webpackEnv === 'production'
+       ? '[name].cipher_tres_production.bundle.js'
+       : '[name].cipher_tres_development.bundle.js',
+        // filename:'[name].cipher_tres_development.bundle.js',
+        path:paths.appBuild, // Ensures everything is built in the monorepo
+        pathinfo:true,
+        publicPath:paths.publicUrlOrPath,
+        clean: true, // ✅ This tells Webpack to clean the output directory before emit
+    devtoolModuleFilenameTemplate: info => {
+        const basePath = paths.clientSrc;
+        // console.log('base path: ',basePath);
+        const absPath = info.absoluteResourcePath;
+        // console.log('Abs path:   ',absPath);
+      if (webpackEnv === 'production') {
+        return path.relative(basePath, absPath).replace(/\\/g, '/');
+      } else if (webpackEnv  === 'development') {
+        return path.resolve(absPath).replace(/\\/g, '/');
+      }
+  // Fallback (should never hit if env is correct)
+    return absPath;
+  }
+   },
+
+  module: {
+  rules: [
+    // Markdown loader (custom)
+      {
+        test: /\.md$/,
+        exclude: /node_modules/,
+        oneOf: [
+          {
+            resourceQuery: /@loader\/@marking/,
+            use: [
+              {
+                loader: require.resolve("../extractorfile/loader.js"),
+                options: {
+                  workspaceRoot,
+                  pedantic: false,
+                  gfm: true,
+                  breaks: true,
+                  smartLists: true,
+                  smartypants: true,
+                  highlight(code, lang) {
+                    const hljs = require('highlight.js');
+                    return hljs.highlightAuto(code, [lang]).value;
+                  },
+                },
+              },
+            ],
+          },
+        ]
+      },
+
+    // JS/TS transpilation
+      {
+        test: /\.(ts|tsx|jsx|mjs|js)$/,
+        include: paths.clientSrc,
+        exclude: /node_modules/,
+        resolve: {
+          fullySpecified: false
+        },
+        use: {
+          loader: 'babel-loader',
+          options: {
+            presets: [
+              ['@babel/preset-env', {
+                targets: getBrowserTargets(),
+                useBuiltIns: 'entry',
+                corejs: 3
+              }],
+              ['@babel/preset-react', { runtime: 'automatic' }],
+              '@babel/preset-typescript'
+            ],
+            plugins: [
+              !isProduction && require.resolve('react-refresh/babel'),
+            ].filter(Boolean)
+          }
+        }
+      },
+
+    // Enable source maps for debugging
+      {
+        enforce: 'pre',
+        test: /\.js$/,
+        exclude: [/node_modules/, /@babel(?:\/|\\{1,2})runtime/],
+        loader: require.resolve('source-map-loader'),
+      },
+
+    // SVGs used in JS/TS (via SVGR)
+    {
+      test: /\.svg$/,
+      issuer: { and: [/\.(ts|tsx|js|jsx|md|mdx)$/] },
+      use: [
+        {
+          loader: require.resolve('@svgr/webpack'),
+          options: {
+            prettier: false,
+            svgo: false,
+            svgoConfig: { plugins: [{ removeViewBox: false }] },
+            titleProp: true,
+            ref: true,
+          },
+        },
+        {
+          loader: require.resolve('file-loader'),
+          options: {
+            name: 'static/media/[name].[hash].[ext]',
+          },
+        },
+      ],
+    },
+
+    // Images, fonts, and general static assets
+    {
+      test: /\.(png|jpe?g|jpg|gif|bmp|avif|woff|woff2|eot|ttf|otf)$/i,
+      type: 'asset',
+      parser: {
+        dataUrlCondition: {
+          maxSize: 10 * 1024, // 10 KB
+        }
+      },
+      generator: {
+        filename: 'static/media/[name].[hash][ext]',
+      }
+    },
+
+    // CSS
+    {
+      test: /\.css$/,
+      use: [
+        isProduction ? MiniCssExtractPlugin.loader : 'style-loader',
+        'css-loader',
+        'postcss-loader',
+      ],
+    }
+  ]
+},
+    
+  resolve: {
+    modules: ['node_modules', paths.appNodeModules].concat(
+      modules.additionalModulePaths || [],
+    ),
+          extensions: [".tsx", ".ts", ".js",".md",".mjs",".jsx",".json"],
+          // extensions: paths.moduleFileExtensions
+          // .map(ext => `.${ext}`)
+          // .filter(ext => useTypeScript || !ext.includes('ts')),
+          mainFields: ['browser', 'module', 'main'], // 👈 this line is critical
+          plugins: [
+            new TsconfigPathsPlugin({
+              configFile: path.resolve(__dirname, './tsconfig.json'), // or tsconfig.client.json
+            }),
+        ],
+          conditionNames: ['import', 'require', 'default'],
+            alias: {
+              ...aliases,
+              // 'axios': require.resolve('axios'),
+            },
+  },
+    
+  plugins: [
+      new MiniCssExtractPlugin({
+        filename: 'static/css/[name].[contenthash:8].css',
+        chunkFilename: 'static/css/[name].[contenthash:8].chunk.css',
+      }),
+        new CleanWebpackPlugin(), // use this only in production
+        new CompressionPlugin({
+            algorithm: "gzip",
+            test: /\.(js|css|html|svg)$/,
+            threshold: 10240, // only compress files > 10kb
+            minRatio: 0.8,
+          }),
+        new webpack.DefinePlugin(env.stringified),
+  ],
+  //  performance:false,
+  cache: {
+      type: "filesystem", // Enables persistent caching
+      version:createEnvironmentHash(env.raw),
+      cacheDirectory: paths.appWebpackCache,
+      store:'pack',
+      buildDependencies: {
+        defaultWebpack: ['webpack/lib/'],
+        config: [__filename],
+        tsconfig: [paths.appTsConfig].filter(f =>
+          fs.existsSync(f)
+        ),
+      },
+  },
+
+  infrastructureLogging: {
+    level: 'none',
+  },
+       
+  optimization: {
+        minimize: true, // minify everything
+      minimizer:[
+            new ImageMinimizerPlugin({
+              minimizer: {
+                implementation: ImageMinimizerPlugin.imageminGenerate,
+                 filter: (source, sourcePath) => {
+                    // Only compress certain file types (skip SVG if needed)
+                    return /\.(jpe?g|png|webp|avif|gif)$/i.test(sourcePath);
+                 },
+                options: {
+                   severityError: 'warning', // Or 'off'
+                  plugins: [
+                    ['gifsicle', { interlaced: true }],
+                    ['mozjpeg', { quality: 70 }],
+                    ['pngquant', { quality: [0.6, 0.8] }],
+                    ['webp', { quality: 75 }],
+                    ['avif', { quality: 50 }],
+                  ],
+                },
+              },
+            }),
+            new CssMinimizerPlugin(), // only used in production
+            new TerserPlugin({
+               parallel:4,
+                terserOptions: {
+                  compress: {
+                    drop_console: isProduction ? true : false, // optional: remove console.logs
+                  },
+                  format: {
+                    comments: isProduction ? false : true, // remove all comments
+                  },
+                }   
+            }) // only used in production
+          ],
+
+      runtimeChunk: {
+        name: 'runtime',
+      },
+        usedExports: true, // Enables tree shaking
+        splitChunks: {
+          chunks: 'all',
+          minSize: 20000, // Minimum size for a chunk
+          maxSize: 500000, // Try to keep chunks below 500KB
+          cacheGroups: {
+            vendors: {
+              test: /[\\/]node_modules[\\/]/,
+              name: 'vendors',
+              chunks: 'all',
+              enforce: true,
+              reuseExistingChunk: true,
+            },
+            reactVendor: {
+            test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+            name: 'react-vendors',
+            chunks: 'all',
+            priority: 20,
+          },
+          muiVendor: {
+            test: /[\\/]node_modules[\\/](@mui|@emotion)[\\/]/,
+            name: 'mui-vendors',
+            chunks: 'all',
+            priority: 15,
+          },
+          defaultVendors: {
+            test: /[\\/]node_modules[\\/]/,
+            name: 'vendors',
+            chunks: 'all',
+            priority: 10,
+          },
+          default: {
+            minChunks: 2,
+            reuseExistingChunk: true,
+            priority: -10,
+          },
+          },
+        } // only used in production
+  }  
+ }
+}

@@ -11,7 +11,7 @@ import {
     getHeaders,
     getTitle,
     // renderMarkdown,
-  } from './parseMarkDown.js';
+  } from './parseMarkDown.mjs';
 
   function resolveComponentApiUrl(productId, componentPkg, component) {
     if (!productId) {

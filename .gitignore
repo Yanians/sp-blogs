@@ -1,5 +1,7 @@
 .env/
 node_modules/
+# ignore all node)modules inside packages subfolder
+packages/*/node_modules/ 
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -40,11 +42,22 @@ tsconfig.tsbuildinfo
 
 *.tsbuildinfo
 
+# command to remove cached on git status
+# git rm -r --cached public/build
+
+# Client build & cache
 /packages/client/.next/
 /packages/client/out/
 /packages/client/coverage/
+/packages/trialClient/src/images/gallery/**
+/packages/trialClient/public/**
+# Server coverage
 /packages/server/coverage/
 
+# Ignore all folders inside public
+public/**
+# But keep public folder itself
+!public/.gitkeep
 chokidar-temp*
 
 packages/server/server/public/static/images/

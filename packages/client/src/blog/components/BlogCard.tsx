@@ -81,7 +81,6 @@ export default function BlogPostCard(props:postProps) {
 
     const indexZero = index === 0;
     const largeImage = index === 1 || index === 2;
-
   return (
     <Box sx={{xs:12, sm:indexZero ? 12 :6, md: indexZero ? 6 : 3, margin:1,}}> 
       <Card elevation={1} sx={{ position: 'relative'}}>
@@ -136,7 +135,6 @@ export default function BlogPostCard(props:postProps) {
               })
             }}
           />
-
           <CoverImgStyle alt={data.title} src={authored[slugify(data.authors.find((author:any)=>author))].img} />
         </CardMediaStyle>
 

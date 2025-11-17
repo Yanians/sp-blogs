@@ -43,7 +43,7 @@ exports.authored = {
       `,
         name: 'Tressy Paylas',
         img: '/1707845731YccofxHOkc1gSycdBiCh9MMfgdNxk3et1eGwK2OO1U6lrVZJB-out-0-300x225.png',
-        avatar: '/avatar23.jpg',
+        avatar: '/avatar_23.jpg',
         socialAccount: [
             {
                 icon: (0, jsx_runtime_1.jsx)(customIcons_1.LinkedinIcon, {}),
@@ -425,7 +425,7 @@ function LayoutBlog(props) {
     const { description, toc, author, title, headers, rendered, } = docs;
     console.log('headers ---------------------', headers);
     return ((0, jsx_runtime_1.jsx)("div", { className: classes.root, children: directives.map((content, index) => {
-            return ((0, jsx_runtime_1.jsx)(material_1.Paper, { variant: 'outlined', sx: { m: 1 }, children: (0, jsx_runtime_1.jsxs)(MainGridContainer, { children: [(0, jsx_runtime_1.jsx)(GridLeftItem, { children: (0, jsx_runtime_1.jsx)(material_1.Avatar, { sx: { width: 36, height: 36 }, alt: "profile", src: "../../public/images/m16.jpg", srcSet: `${exports.authored[content.authors.find((author) => author)].avatar}?s=${32 * 2} 2x` }) }), (0, jsx_runtime_1.jsx)(GridRightItem, { children: (0, jsx_runtime_1.jsxs)(material_1.Stack, { direction: 'column', sx: { ml: 2 }, children: [(0, jsx_runtime_1.jsx)(TextLink, { serve: react_router_dom_1.Link, to: "/", shadowsofia: true, comic: true, color: "success", textContent: (0, jsx_runtime_1.jsx)(TextLink, { types: 'typography', color: 'success', component: 'div', noWrap: true, sx: { flexGrow: 1 }, textContent: content.tags }) }), (0, jsx_runtime_1.jsx)(Typography_1.default, { variant: 'caption', component: 'div', noWrap: true, children: content.authors.find((author) => author) })] }) })] }) }, index));
+            return ((0, jsx_runtime_1.jsx)(material_1.Paper, { variant: 'outlined', sx: { m: 1 }, children: (0, jsx_runtime_1.jsxs)(MainGridContainer, { children: [(0, jsx_runtime_1.jsx)(GridLeftItem, { children: (0, jsx_runtime_1.jsx)(material_1.Avatar, { sx: { width: 36, height: 36 }, alt: "profile signature", src: "../../public/images/m16.jpg", srcSet: `${exports.authored[content.authors.find((author) => author)].avatar}?s=${32 * 2} 2x` }) }), (0, jsx_runtime_1.jsx)(GridRightItem, { children: (0, jsx_runtime_1.jsxs)(material_1.Stack, { direction: 'column', sx: { ml: 2 }, children: [(0, jsx_runtime_1.jsx)(TextLink, { serve: react_router_dom_1.Link, to: "/", shadowsofia: true, comic: true, color: "success", textContent: (0, jsx_runtime_1.jsx)(TextLink, { types: 'typography', color: 'success', component: 'div', noWrap: true, sx: { flexGrow: 1 }, textContent: content.tags }) }), (0, jsx_runtime_1.jsx)(Typography_1.default, { variant: 'caption', component: 'div', noWrap: true, children: content.authors.find((author) => author) })] }) })] }) }, index));
         }) }));
 }
 //  if(process.env.NODE_ENV !=='production'){

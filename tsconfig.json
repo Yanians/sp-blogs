@@ -1,23 +1,33 @@
+/**
+  * to restart typescript server go to Cntrl+shift+P and type typescript then pick
+  * Typescript:Restart Server
+**/
+
 {
   "compilerOptions": {
-    "target": "es5",
-    "module": "CommonJS",
-    "jsx": "react-jsx",
-    "moduleResolution":"node",
+    "target": "es5", // es2015 // es2022
+    "lib": ["dom", "dom.iterable","esnext"], // new added
+    "allowJs":true,
+    "module": "esnext", //CommonJS //esnext
+    "jsx": "preserve", //react-jsx //preserve
+    "moduleResolution":"node", //node //nodenext
     "strict": true, //firmed
     "noEmit": true,
-    "allowJs":true,
+    
     "declaration": false, // putting this value true will conflict to noEmit:true
     "resolveJsonModule": true,
+    //  "rootDir":"packages/trialClient/src",
       "baseUrl": ".", //firmed
       "paths": {
       "@client/*": ["packages/client/src/*"],
-      "@server/*": ["packages/server/src/*"]
+      "@server/*": ["packages/server/src/*"],
+      "@trial"   :["packages/trialClient/src*"]
     },
     "importHelpers": true,
      "allowSyntheticDefaultImports": true,
      "noFallthroughCasesInSwitch": true,
-    //  "noUnusedLocals": true,
+     "downlevelIteration": true,
+    //  "noUnusedLocals": true, //this will throw so many warnings about unused import
     //  "noUnusedParameters": true,
     //  "noImplicitReturns": true,
     "forceConsistentCasingInFileNames": true,
@@ -26,12 +36,18 @@
     "experimentalDecorators": true,
 
   },
+
   "include": [],
+
   "references": [
   { "path": "packages/client" },
   { "path": "packages/server" },
+  { "path": "packages/trialClient" },
   { "path": "packages/extractorfile" }
 ],
+
+"types":["node","react","mocha"], //newly added as of Nov 4, 2025
+
    "exclude":[
     "node_modules",
    ]

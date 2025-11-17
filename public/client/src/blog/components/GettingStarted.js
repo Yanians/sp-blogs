@@ -50,8 +50,9 @@ function GettingStarted(props) {
     const { blogsId, title, } = (0, react_router_dom_1.useParams)();
     const location = (0, react_router_dom_1.useLocation)();
     const Navigate = (0, react_router_dom_1.useNavigate)();
-    const { token } = (0, AuthContext_1.UseAuth)();
+    const { token } = (0, AuthContext_1.UseAuth)(); // not implemented yet
     const stored = [];
+    // console.log('updated hot reload auto refresh initiated...')
     const [state, setState] = React.useState({
         counting: [sSrData?.map((item) => item = stored.push(item.title))],
     });
@@ -65,7 +66,7 @@ function GettingStarted(props) {
         return (0, jsx_runtime_1.jsx)(react_router_dom_1.Outlet, {});
     }
     else if (location.pathname === `/blogs/${title}/searchId`) {
-        console.log('TRUE============================');
+        console.log('this is a child routes: ', location.pathname);
         return (0, jsx_runtime_1.jsx)(react_router_dom_1.Outlet, {});
     }
     return ((0, jsx_runtime_1.jsxs)(Root, { children: [(0, jsx_runtime_1.jsx)(Box_1.default, { sx: { maxWidth: '100%', px: 4, mt: 4 }, children: (0, jsx_runtime_1.jsx)(CarouselSlick_1.default, { item: sSrData }) }), (0, jsx_runtime_1.jsx)(Box_1.default, { sx: {
@@ -75,7 +76,7 @@ function GettingStarted(props) {
                     gridAutoRows: 'auto',
                     gridAutoFlow: 'dense',
                     gap: 1,
-                }, component: 'div', children: sSrData?.map((content, index) => ((0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, { children: (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)(material_1.Divider, { component: 'div', variant: 'middle', orientation: 'horizontal', sx: { pt: 1, } }), (0, jsx_runtime_1.jsxs)(Stack_1.default, { direction: smDown ? "column" : "row", spacing: 2, children: [(0, jsx_runtime_1.jsx)(exports.CoverImgStyle, { sx: { width: 190, height: 110 }, alt: content.title, src: `${content.image}` }), (0, jsx_runtime_1.jsx)(material_1.Divider, { component: 'div', variant: 'middle', orientation: 'horizontal', sx: { pt: 1, } }), (0, jsx_runtime_1.jsxs)(Stack_1.default, { direction: "column", spacing: smDown ? 1 : 2, sx: { pt: smDown ? 1 : 2 }, children: [(0, jsx_runtime_1.jsx)(ModifiedButton, { condition: 'button', className: 'link-tags', to: "#", onClick: () => handleClick(`${(0, BlogSearch_1.slugify)(content.title)}/searchId`), color: "primary", sx: {
+                }, component: 'div', children: sSrData?.map((content, index) => ((0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, { children: (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)(material_1.Divider, { component: 'div', variant: 'middle', orientation: 'horizontal', sx: { pt: 1, } }), (0, jsx_runtime_1.jsxs)(Stack_1.default, { direction: smDown ? "column" : "row", spacing: 2, children: [(0, jsx_runtime_1.jsx)(exports.CoverImgStyle, { sx: { width: 190, height: 110 }, alt: content.title, src: `${content.image}` }), (0, jsx_runtime_1.jsx)(material_1.Divider, { component: 'div', variant: 'middle', orientation: 'horizontal', sx: { pt: 1, } }), (0, jsx_runtime_1.jsxs)(Stack_1.default, { direction: "column", spacing: smDown ? 1 : 2, sx: { pt: smDown ? 1 : 2 }, children: [(0, jsx_runtime_1.jsx)(ModifiedButton, { condition: 'button', className: 'link-tags', to: "!#", onClick: () => handleClick(`${(0, BlogSearch_1.slugify)(content.title)}/searchId`), color: "primary", sx: {
                                                     border: 'none',
                                                     content: "''",
                                                     cursor: 'pointer',

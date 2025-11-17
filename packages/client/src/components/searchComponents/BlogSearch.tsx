@@ -11,6 +11,7 @@ import { Chip, Typography, Box, Modal, Fade, Backdrop, IconButton, Divider } fro
 import { useNavigate, Link, useParams, Outlet } from 'react-router-dom';
 import CloseIcon from "@mui/icons-material/Close";
 import { useMediaQuery, useTheme } from '@mui/system';
+import { SSRDATA } from '@client/blog/dataProvider';
 import SearchNotFound from './SearchNotFound';
 
 const Search = styled('div')(({ theme }) => [
@@ -131,7 +132,7 @@ export function slugify(text: string): string {
       .replace(/\s+/g, '-')       // replace spaces with -
   }
 
-export default function BlogSearch({sSrData, open, onClose, }:{sSrData:any[]; open:boolean; onClose:()=>void}) {
+export default function BlogSearch({sSrData, open, onClose, }:{sSrData:any; open:boolean; onClose:()=>void}) {
   const [query, setQuery] = useState('');
   const { name, profile} = useParams();
   const navigate = useNavigate();

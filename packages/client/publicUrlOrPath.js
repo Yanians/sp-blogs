@@ -6,7 +6,7 @@ const { URL } = require('url');
 module.exports = getPublicUrlOrPath;
 
 function getPublicUrlOrPath(isEnvDevelopment, homepage, envPublicUrl) {
-  const stubDomain = 'https://sp-blogs.vercel.app/';
+  const stubDomain = 'https://render.com/sp-blogs';
 
   if (envPublicUrl) {
     // ensure last slash exists

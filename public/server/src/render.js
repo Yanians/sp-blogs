@@ -1,23 +1,24 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.renderFullPage = renderFullPage;
-// import App from "../../client/src/App";
-function renderFullPage(markup, emotionCss, scriptTags, allBlogPost) {
+function renderFullPage(markup, emotionCss, scriptTags, cssStyleTags, allBlogPost) {
     return `<!DOCTYPE html>
 <html lang="en">
   <head>
      <meta charset="UTF-8" />
+     <link id="favicon" rel="icon" href="/favicon.ico">
      <meta http-equiv="Cache-Control" content="no-store" />
      <meta http-equiv="Pragma" content="no-cache" />
         <title>SP-BLOGS 2025 SSR MANUAL</title>
          ${emotionCss}
-     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+     <meta name="viewport" content="initial-scale=1, width=device-width"/>
         <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
         />   
+        ${cssStyleTags}
   </head>
   <body>
     <div id="root">${markup}</div>  

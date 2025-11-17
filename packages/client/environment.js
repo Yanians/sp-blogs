@@ -11,7 +11,8 @@ const dotenv = require('dotenv');
 
 delete require.cache[require.resolve('./configEnv')];
 
-const NODE_ENV = process.env.NODE_ENV || 'development';
+const NODE_ENV = process.env.NODE_ENV;
+// console.log('from environment file:::::',NODE_ENV);
 if (!NODE_ENV) {
   throw new Error(
     'The NODE_ENV environment variable is required but was not specified.'
@@ -28,9 +29,9 @@ const dotenvFiles = [
 dotenvFiles.forEach(dotenvFile => {
   if (fs.existsSync(dotenvFile)) {
     // require('dotenv-expand')(
-    //   require('dotenv').config({
-    //     path: dotenvFile,
-    //   })
+      // require('dotenv').config({
+      //   path: dotenvFile,
+      // })
     // );
     dotenvExpand.expand(
       dotenv.config({ path: dotenvFile })
@@ -38,8 +39,11 @@ dotenvFiles.forEach(dotenvFile => {
 
   }
 });
+const appDirectory = path.resolve(__dirname, '..','..');
 
-const appDirectory = fs.realpathSync(process.cwd());
+// const appDirectory = fs.realpathSync(process.cwd()); //sp-blogs
+
+console.log('FROM ENVIRONMENT.JS::::',appDirectory)
 process.env.NODE_PATH = (process.env.NODE_PATH || '')
   .split(path.delimiter)
   .filter(folder => folder && !path.isAbsolute(folder))

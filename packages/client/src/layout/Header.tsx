@@ -22,6 +22,7 @@ import { styled, useColorScheme } from '@mui/material/styles';
 import { brandingLightThemes as lightTheme, brandingDarkThemes as darkTheme } from '../utils/brandingTheme';
 import { useTheme, alpha, } from '@mui/material/styles';
 import WithFont from '../components/lib/WithTextStyles';
+import { useDataContext, SSRDATA } from '../blog/dataProvider';
 import { SocialLogin } from '../utils/helpers/SocialLoginAccount';
 // import SocialLoginButton from '../utils/helpers/SocialLoginButton';
 
@@ -46,7 +47,7 @@ export const pages: readonly ROUTEPROPS[] = [
         link: [
             { name:'/home'},
             { name:'/blogs'},
-            { name:'/management'},
+            { name:'/documentation'},
           ]
   }    
 ];
@@ -85,14 +86,16 @@ interface User {
 }
 
 export default function Headers(
-  { sSrData, onLogout }:
-  { sSrData: any[], onLogout?:()=>void } ){
-const navigate = useNavigate();
-const { user, login } = UseAuth();
-  const { state:{leftEdgeSidebar,rightEdgeSidebar},
-   toggleLeftSidebarOpen,
-   toggleRightSidebarOpen,
-  } = useLayoutCtx();
+  {onLogout }:
+  { onLogout?:()=>void } ){
+    const SsrData:SSRDATA = useDataContext();
+    // console.log("from Header SsRdata:  ",SsrData);
+    const navigate = useNavigate();
+    const { user, login } = UseAuth();
+    const { state:{leftEdgeSidebar,rightEdgeSidebar},
+      toggleLeftSidebarOpen,
+      toggleRightSidebarOpen,
+      } = useLayoutCtx();
 
     const { mode, setMode } = useColorSchemeShim();
     const dispatch = useChangeTheme();
@@ -234,7 +237,7 @@ const { user, login } = UseAuth();
                              <Box sx={{flexGrow:1}}  />
                       
                             <ToggleButton willOpen={onOpen} />
-                            <BlogSearch sSrData={sSrData} open={isOpen} onClose={onClose} />
+                            {/* <BlogSearch sSrData={SsrData} open={isOpen} onClose={onClose} /> */}
                          <Box sx={{flexGrow:1}}  />
                           <ButtonGroup 
                           // color={lightTheme.palette.mode === 'dark' ? "primary" : "secondary"}

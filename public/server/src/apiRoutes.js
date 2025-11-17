@@ -12,10 +12,38 @@ const passport_1 = tslib_1.__importDefault(require("passport"));
 const auth_1 = require("./authentication/auth");
 const passportHandler_1 = require("./authentication/passportHandler");
 const asyncHandler_1 = tslib_1.__importDefault(require("./authentication/asyncHandler"));
+const MapFilesAndFolders_1 = require("./utils/MapFilesAndFolders");
 const router = express_1.default.Router();
 router.use((0, cors_1.default)());
 router.use(express_1.default.json());
-router.get('/api/companies', async (req, res) => {
+// const companies = await connectClient();
+//         const company = await companies.find({})
+//                         .project({
+//                           _id: 1,
+//                           permalink: 1,
+//                           name: 1,
+//                           category_code: 1,
+//                           number_of_employees: 1,
+//                           founded_year: 1,
+//                           tag_list: 1,
+//                           email_address: 1,
+//                           phone_number: 1,
+//                           description: 1,
+//                           overview: 1,
+//                           images: 1,
+//                           acquisition: 1,
+//                         }).limit(5).toArray();
+//                       syncDataToAlgolia(company)
+router.get('/files', async (_, res) => {
+    try {
+        const mapFiles = (0, MapFilesAndFolders_1.getAllFiles)();
+        res.json(mapFiles);
+    }
+    catch (err) {
+        res.status(400);
+    }
+});
+router.get('/companies', async (req, res) => {
     //  get the data from MongoDB
     try {
         const client = await (0, db_1.connectClient)();

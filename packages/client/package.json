@@ -1,8 +1,9 @@
 {
   "name": "client",
   "version": "1.0.0",
-  "main": "index.js",
   "scripts": {
+    "start": "webpack serve --mode development --env development",
+    "build": "webpack --config ./webpack.config.js --mode production",
     "clean:both": "rimraf ./dist/babel && rimraf ./dist/webpack",
     "clean:babel": "rimraf ./dist/babel",
     "clean:webpack": "rimraf ./dist/webpack",
@@ -11,10 +12,11 @@
     "babel-client": "cross-env NODE_ENV=development babel ./src ../extractorfile --out-dir ../server/dist/babel --extensions '.ts,.tsx' --copy-files --watch",
     "testing": "nodemon --exec ts-node ./src/i18n.tsx",
     "serve": "cross-env NODE_ENV=development npx webpack serve  --config  ./webpack.config.js --progress",
-    "lint:fix": "eslint ./src --ext .ts,.tsx --fix",
-    "build:dev": "cross-env set NODE_ENV=development webpack --config ./webpack.build.js --env $NODE_ENV --progress --watch",
+    "lint:fix": "eslint packages/client/src --ext .ts,.tsx --fix",
+    "build-dev":"webpack --config ./webpack.dev.js --mode development",
+    "build:dev": "cross-env set NODE_ENV=development webpack --config ./webpack.build.js --progress --watch",
     "copy:client:dist": "copy /Y packages/client/src/dist\\*.* packages/server/dist/types/packages/client/dist\\",
-    "build:prod": "cross-env NODE_ENV=production webpack --config ./webpack.build.js"
+    "build:prod": "cross-env NODE_ENV=production webpack --config ./webpack.production.js --watch"
   },
   "keywords": [],
   "author": "",
@@ -64,10 +66,13 @@
     "react-dom": "^19.0.0",
     "react-ga": "^3.3.1",
     "react-markdown": "^10.1.0",
+    "react-particle-js": "^1.0.1",
+    "react-particles-js": "^3.6.0",
     "react-redux": "^9.2.0",
     "react-refresh": "^0.17.0",
     "react-router-dom": "^7.3.0",
     "react-slick": "^0.30.3",
+    "react-typed": "^2.0.12",
     "recharts": "^2.15.3",
     "slick-carousel": "^1.8.1",
     "styled-components": "^6.1.17",
@@ -77,20 +82,6 @@
     "webpack": "^5.98.0",
     "webpack-cli": "^6.0.1",
     "yup": "^1.6.1"
-  },
-  "exports": {
-    ".": "./src/index.tsx",
-    "./src/components/*": "./src/components/*.tsx"
-  },
-  "imports": {
-    "#treasury": "./src/utils/index.ts",
-    "#routes": "./src/routes/*.tsx",
-    "#loader/marking": "./extractorfiles/index.js",
-    "#marking": "./extractorfiles/*",
-    "#treasury-center": "../../src/mui-treasury/*",
-    "#client": "./src/*",
-    "#imagedir": "./public/images/*",
-    "#lib": "./src/components/lib/*"
   },
   "devDependencies": {
     "@babel/cli": "^7.26.4",
@@ -136,6 +127,7 @@
     "util": "^0.12.5",
     "vm-browserify": "^1.1.2",
     "webpack-dev-server": "^5.2.0",
+    "webpack-hot-middleware": "^2.26.1",
     "webpack-node-externals": "^3.0.0"
   },
   "browserslist": {

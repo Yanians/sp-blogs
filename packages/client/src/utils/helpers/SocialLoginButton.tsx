@@ -10,7 +10,6 @@ const oauthConfig  = [
   { 
     name: 'facebook', 
     label: 'Login with Facebook', 
-    clientId:process.env.FACEBOOK_APP_ID,
     icon: <FacebookIcon />, 
     url: '/api/auth/facebook?auth_type=reauthenticate',
   },
@@ -18,14 +17,12 @@ const oauthConfig  = [
   { 
     name: 'google', 
     label: 'Login with Google', 
-    clientId:process.env.GOOGLE_CLIENT_ID,
     icon: <GoogleIcon />, 
     url: '/api/auth/google', 
   },
   { 
     name: 'instagram', 
     label: 'Login with Instagram',
-    clientId:process.env.INSTAGRAM_CLIENT_ID, 
     icon: <InstagramIcon />, 
     url: '/api/auth/instagram', 
   },

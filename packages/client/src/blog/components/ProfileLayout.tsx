@@ -149,7 +149,6 @@ function Profile({sSrData}:{sSrData:any[]}){
     const Navigate = useNavigate();
     const theme = useTheme();
     const smDown = useMediaQuery(theme.breakpoints.down('md'),{noSsr:true});
-    console.log(name)
     
     const handleClick=(value:any)=>{
          Navigate(`/blogs/${value}`)

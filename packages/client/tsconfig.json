@@ -18,7 +18,7 @@
 //     "@client/*": ["packages/client/src/*"],
 //     "@imagedir/*": ["packages/client/public/static/images/blogs_images/*"]
 //   },
-//    "types": ["jest"],
+//   //  "types": ["node"],
 //     "skipLibCheck": true,
 //     "moduleResolution":"node",
 //     "module": "ESNext",
@@ -54,7 +54,36 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "noEmit": true
+    "allowJs": true,
+    // "typeRoots": ["node_modules/@types"],
+    "isolatedModules": true,
+    "noEmit": true,
+    "noUnusedLocals": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
   },
-  "include": ["src"]
+      "include": [
+      "src",
+      "*.ts",
+      "*.tsx",
+      "src/utils",
+      "src/blog/components",
+      "src/**/*.ts",
+      "src/**/*.tsx",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx"
+    ],
 }
+
+
+// {
+//   "extends": "../../tsconfig.json",
+//   "compilerOptions": {
+//     "noEmit": true,
+//     "module":"esnext",
+//     "target": "es2015",
+//     "moduleResolution": "node",
+//   },
+//   "include": ["src", "../../portfolio/src/portfolio", "../../portfolio/src/index.tsx"]
+// }

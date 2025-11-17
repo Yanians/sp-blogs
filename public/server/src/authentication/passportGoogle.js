@@ -4,8 +4,8 @@ const tslib_1 = require("tslib");
 const passport_1 = tslib_1.__importDefault(require("passport"));
 const passport_google_oauth20_1 = require("passport-google-oauth20");
 const Registration_1 = tslib_1.__importDefault(require("./Registration"));
-// import dotenv from 'dotenv';
-// dotenv.config();
+const dotenv_1 = tslib_1.__importDefault(require("dotenv"));
+dotenv_1.default.config();
 passport_1.default.use(new passport_google_oauth20_1.Strategy({
     clientID: process.env.SSR_APP_GOOGLE_CLIENT_ID,
     clientSecret: process.env.SSR_APP_GOOGLE_CLIENT_SECRET,

@@ -43,6 +43,7 @@ const ALLOWED_TAGS = [
   'SERVERSIDE',
 ];
 
+// let blogCache:any = [];
 const blogdir = path.join(__dirname, '../../client/src/blog/mdfiles');
 
 export const getBlogFilePaths = (ext = '.md') => {
@@ -83,9 +84,12 @@ export const getBlogFilePaths = (ext = '.md') => {
 };
 
  export const getAllBlogPost = () => {
-   const filePaths = getBlogFilePaths();
+  
+  //  if (blogCache) return blogCache;
 
+   const filePaths = getBlogFilePaths();
    const rawBlogPost = filePaths.map((name)=> getBLogPost(name))
+
    .sort((post1, post2)=> {
     if(post1.date && post2.date){
         return new Date(post1.date) > new Date(post2.date) ? -1 : 1;
@@ -114,36 +118,37 @@ export const getBlogFilePaths = (ext = '.md') => {
     allBlogPost, // post with at least a title
     tagInfo,
    }
+  //  return blogCache;
 }  
 
 // Generates js file from bundle
-const buildDir = fs.realpathSync(process.cwd())
-function OptionalDir(): string {
-   const webpackDir = path.resolve(buildDir, process.env.BUILD_DIR||'');
-        console.log(webpackDir);
+
+function getCSSStyleTags() {
+  const cssDir = path.join(__dirname, '../../../public/build/static/css');
+  console.log('SERVERCLIENT css',cssDir);
+  if (!fs.existsSync(cssDir)) return "";
+
+  const files = fs.readdirSync(cssDir);
+  const cssFiles = files.filter((file) => file.endsWith(".css"));
+
+  return cssFiles
+    .map((file) => `<link rel="stylesheet" href="/${file}" crossorigin/>`)
+    .join("\n");
+}
+
+  function getWebpackScriptTags(){
+    const webpackDir = path.resolve(__dirname,'../../../public/build');
+   console.log(webpackDir);
      if(!fs.existsSync(webpackDir)){
       return " ";
      }
-      // if(webpackDir = path.resolve(__dirname, "../webpack")){
-      //      if(!fs.existsSync(webpackDir)){
-      //           return webpackDir = path.resolve(__dirname, "../../client/dist/webpack");      
-      //      }    
-
-      //      webpackDir = path.resolve(__dirname, "../webpack");
-      // }
-      
-  return webpackDir;   
-  }
-
-  function getWebpackScriptTags(){
-
-    const typeofDir = OptionalDir();
-    const files = fs.readdirSync(typeofDir);
+    const files = fs.readdirSync(webpackDir);
     const jsFiles = files.filter(file => file.endsWith(".js"));  
+    console.log(jsFiles);
     return jsFiles.map(file => `<script src="/${file}" defer></script>`).join("\n");
   }
 
-  export function HandleRender(req:Request, res:Response) {
+  export function HandleRenderClient(req:Request, res:Response) {
     const { allBlogPost } = getAllBlogPost();
     // const preloadedState = {
     //   post:allBlogPost,
@@ -193,7 +198,9 @@ const jsx = (
               .join("");
 
             const scriptTags = getWebpackScriptTags(); // optional if you dynamically load chunks
-            const fullHTML = renderFullPage( html, styleTags, scriptTags, allBlogPost);
+            const cssStyleTags = getCSSStyleTags();
+            console.log(cssStyleTags);
+            const fullHTML = renderFullPage( html, styleTags, scriptTags, cssStyleTags, allBlogPost);
             res.status(200).send(fullHTML);
             callback();
           },
@@ -208,4 +215,4 @@ const jsx = (
     });
   }
 
-export default HandleRender;
+export default HandleRenderClient;

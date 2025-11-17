@@ -4,6 +4,8 @@ const tslib_1 = require("tslib");
 const passport_1 = tslib_1.__importDefault(require("passport"));
 const passport_facebook_1 = require("passport-facebook");
 const Registration_1 = tslib_1.__importDefault(require("./Registration"));
+const dotenv_1 = tslib_1.__importDefault(require("dotenv"));
+dotenv_1.default.config();
 ;
 passport_1.default.use(new passport_facebook_1.Strategy({
     clientID: process.env.SSR_APP_FACEBOOK_APP_ID,

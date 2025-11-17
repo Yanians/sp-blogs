@@ -9,7 +9,7 @@ import Avatar from '@mui/material/Avatar';
 import Paper from '@mui/material/Paper';
 import { spacing, useMediaQuery } from '@mui/system';
 import Stack from '@mui/material/Stack';
-import Home from './Home';
+import Home from './Documentation';
 import { UseAuth } from '../AuthContext';
 import Typography from '@mui/material/Typography';
 import withTextStyles from '../components/lib/WithTextStyles';
@@ -44,8 +44,8 @@ const Root = styled(Container)(({theme})=>({
 
 export default function MainRoute(){
 const { token } = UseAuth();
-const theme = useTheme();
-const smDown = useMediaQuery(theme.breakpoints.down('sm'),{noSsr:true});
+    const theme = useTheme();
+   const smDown = useMediaQuery(theme.breakpoints.down('sm'),{noSsr:true});
 
      return(
       <Root maxWidth="xl" disableGutters>

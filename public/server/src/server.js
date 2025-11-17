@@ -22,18 +22,6 @@ const apiRoutes_1 = tslib_1.__importDefault(require("./apiRoutes"));
 const handleRender_1 = tslib_1.__importDefault(require("./handleRender"));
 //  5. Side-effect import: must be after passport and before routes
 const app = (0, express_1.default)();
-//for debugging
-// app.use(express.urlencoded({ extended: true })); // Facebook sends form-urlencoded
-// app.use((req, res, next) => {
-//   console.log(`[${req.method}] ${req.url}`);
-//   next();
-// });
-app.use((req, res, next) => {
-    res.on('finish', () => {
-        console.log(`${req.method} ${req.originalUrl} -> ${res.getHeader('Content-Type')}`);
-    });
-    next();
-});
 app.use((0, compression_1.default)());
 app.use(passport_1.default.initialize());
 app.use('/api', apiRoutes_1.default);
@@ -43,16 +31,16 @@ const staticDirs = [
     "backgrounds",
     "svg",
 ];
-const buildDir = path_1.default.resolve(process.cwd(), process.env.BUILD_DIR || 'build');
-console.log(buildDir);
-// app.use(express.static(clientBuildPath));
+// build frontend
+const buildDir = path_1.default.resolve(__dirname, '../../../public/build');
+const cssBuildDir = path_1.default.resolve(__dirname, '../../../public/build/static/css');
 app.use(express_1.default.static(buildDir));
+app.use(express_1.default.static(cssBuildDir));
 staticDirs.forEach(dir => {
-    console.log(process.env.PUBLIC_URL + dir);
-    app.use(express_1.default.static(path_1.default.resolve(process.cwd(), process.env.PUBLIC_URL + dir), { index: false }));
+    app.use(express_1.default.static(path_1.default.resolve(__dirname, '../../static/images/' + dir), { index: false }));
 });
 app.get("/favicon.ico", (req, res) => {
-    res.sendFile(path_1.default.resolve(__dirname, "../public/favicon.ico"));
+    res.sendFile(path_1.default.resolve('/favicon.ico'));
 });
 // /^(?!\/api).+/
 app.get('*', (req, res, next) => {

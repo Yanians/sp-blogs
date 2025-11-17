@@ -57,7 +57,9 @@ const generateRoutes = (entries = [], basePath = '') => {
 };
 const DynamicComponent = ({ componentPath }) => {
     // Use React.lazy to dynamically import the component
+    console.log("component path: ", componentPath);
     const Component = (0, react_1.lazy)(() => Promise.resolve(`${`${componentPath}`}`).then(s => __importStar(require(s))));
+    console.log("Dynamic component: ", Component);
     return ((0, jsx_runtime_1.jsx)(react_1.Suspense, { fallback: (0, jsx_runtime_1.jsx)("div", { children: "Loading..." }), children: (0, jsx_runtime_1.jsx)(Component, {}) }));
 };
 exports.default = DynamicComponent;

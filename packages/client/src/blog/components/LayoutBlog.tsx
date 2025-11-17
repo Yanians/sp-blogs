@@ -49,7 +49,7 @@ export const authored = {
       `,
       name: 'Tressy Paylas',
       img:'/1707845731YccofxHOkc1gSycdBiCh9MMfgdNxk3et1eGwK2OO1U6lrVZJB-out-0-300x225.png',
-      avatar: '/avatar23.jpg',
+      avatar: '/avatar_23.jpg',
       socialAccount:[
         {
           icon:<LinkedinIcon />,
@@ -460,7 +460,7 @@ interface pageProps {
                               <GridLeftItem>
                                 <Avatar
                                     sx={{ width: 36, height: 36 }}
-                                        alt="profile"
+                                        alt="profile signature"
                                         src="../../public/images/m16.jpg"
                                       srcSet={`${authored[content.authors.find((author:any)=>author)].avatar}?s=${32 * 2} 2x`}
                                         />

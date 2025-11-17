@@ -4,23 +4,23 @@ const fse = require('fs-extra');
 const path = require('path');
 
 function resolvePath(sourcePath, currentFile, opts) {
-  if (sourcePath === '/client/src') {
+  if (sourcePath === 'packages/client/src') {
     const base = currentFile.substring(__dirname.length).slice(0, -3);
-    return `${__dirname}/client/src/${base}/`;
+    return `${__dirname}packages/client/src/${base}/`;
   }
 
   return bpmr.resolvePath(sourcePath, currentFile, opts);
 }
 
-const alias = {
-  '@treasury': path.resolve(__dirname, './src/mui-treasury/layout-core-v5/'),
-  '@lib': path.resolve(__dirname, './src/components/lib/'),
-  '@routes': path.resolve(__dirname, './src/routes/'),
-  '@loader/marking': path.resolve(__dirname, '../extractorfile/index.js'),
-  '@treasury-center': path.resolve(__dirname, './src/mui-treasury/'),
-  '@client': path.resolve(__dirname, './src'),  // Alias for the client folder
-  '@imagedir': path.resolve(__dirname, './pulic/static/images'),
-  '@marking': path.resolve(__dirname, '../extractorfile/'),  // Alias for markdown extractor files
+const aliases = {
+  '@treasury': path.resolve(__dirname, 'packages/client/src/mui-treasury/layout-core-v5/'),
+  '@lib': path.resolve(__dirname, 'packages/client/src/components/lib/'),
+  '@routes': path.resolve(__dirname, 'packages/client/src/routes/'),
+  '@loader/marking': path.resolve(__dirname, 'packages/client/src/extractorfile/index.js'),
+  '@treasury-center': path.resolve(__dirname, 'packages/client/src/mui-treasury/'),
+  '@client': path.resolve(__dirname, 'packages/client/src'),  // Alias for the client folder
+  '@imagedir': path.resolve(__dirname, 'packages/client/pulic/static/images'),
+  '@marking': path.resolve(__dirname, 'packages/client/extractorfile/'),  // Alias for markdown extractor files
 };
 
 module.exports = {
@@ -42,15 +42,23 @@ module.exports = {
     '@babel/preset-typescript', // TypeScript support
   ],
   plugins: [
-    ["@babel/plugin-transform-runtime", { corejs:3, regenerator: true }], // ✅ Correct placement
+    require.resolve('react-refresh/babel'),
+    ["@babel/plugin-transform-runtime", { 
+      corejs:3, 
+      helpers:true,
+      regenerator: true
+     }], // ✅ Correct placement
+      '@babel/plugin-syntax-dynamic-import',
+        ['@babel/plugin-proposal-decorators', { legacy: true }],
+        ['@babel/plugin-proposal-class-properties', { loose: true }],
     [
       'babel-plugin-module-resolver',
       {
         alias: {
-            ...alias,
-        '@extractor': './extractorfile',
-        '@server': './packages/server/src',
-        '@client': './packages/client/src',
+            ...aliases,
+        '@extractor': 'packages/client/extractorfile',
+        '@server': 'packages/server/src',
+        '@client': 'packages/client/src',
       },
         transformFunctions: ['require', 'require.context'],
         resolvePath,

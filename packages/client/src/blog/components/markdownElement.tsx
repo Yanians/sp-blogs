@@ -638,7 +638,7 @@ const Root = styled('div')(
         alignItems: 'center',
         gap: 12,
         '::before': {
-          content: `url('/yes-light.svg')`,
+          content: "url('/yes-light.svg')",
           width: '18px',
           height: '18px',
         },
@@ -1464,7 +1464,7 @@ const Root = styled('div')(
       '& .feature-list': {
         '& li': {
           '::before': {
-            content: `/yes-dark.svg')`,
+            content: "url('/yes-dark.svg')",
           },
         },
       },
@@ -1618,7 +1618,7 @@ const Root = styled('div')(
       '& .feature-list': {
         '& li': {
           '::before': {
-            content: `/yes-dark.svg')`,
+            content: "url('/yes-dark.svg')",
           },
         },
       },

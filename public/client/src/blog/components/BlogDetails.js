@@ -5,6 +5,7 @@ const tslib_1 = require("tslib");
 const jsx_runtime_1 = require("react/jsx-runtime");
 const react_router_dom_1 = require("react-router-dom");
 const markdownElement_1 = tslib_1.__importDefault(require("./markdownElement"));
+const dataProvider_1 = require("../dataProvider");
 function slugify(text) {
     return text
         .toLowerCase()
@@ -12,8 +13,9 @@ function slugify(text) {
         .trim()
         .replace(/\s+/g, '-'); // replace spaces with -
 }
-const BlogDetail = (props) => {
-    const { sSrData } = props;
+const BlogDetail = () => {
+    // const { sSrData } = props;
+    const sSrData = (0, dataProvider_1.useDataContext)();
     const { title } = (0, react_router_dom_1.useParams)();
     const post = sSrData.find((find) => find.title === title);
     if (!post)

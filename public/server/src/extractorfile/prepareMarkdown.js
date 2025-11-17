@@ -4,7 +4,7 @@ const tslib_1 = require("tslib");
 const fs_1 = tslib_1.__importDefault(require("fs"));
 const path_1 = tslib_1.__importDefault(require("path"));
 const kebabCase_js_1 = tslib_1.__importDefault(require("lodash/kebabCase.js"));
-const parseMarkDown_js_1 = require("./parseMarkDown.js");
+const parseMarkDown_mjs_1 = require("./parseMarkDown.mjs");
 function resolveComponentApiUrl(productId, componentPkg, component) {
     if (!productId) {
         return `/api/${(0, kebabCase_js_1.default)(component)}/`;
@@ -37,12 +37,12 @@ function prepareMarkdown(config) {
         .sort((a) => (a.userLanguage === 'en' ? -1 : 1))
         .forEach((translation) => {
         const { filename, markdown, userLanguage } = translation;
-        const headers = (0, parseMarkDown_js_1.getHeaders)(markdown);
-        const markdownH1 = (0, parseMarkDown_js_1.getTitle)(markdown);
+        const headers = (0, parseMarkDown_mjs_1.getHeaders)(markdown);
+        const markdownH1 = (0, parseMarkDown_mjs_1.getTitle)(markdown);
         const title = headers.title || markdownH1;
-        const description = headers.description || (0, parseMarkDown_js_1.getDescription)(markdown);
+        const description = headers.description || (0, parseMarkDown_mjs_1.getDescription)(markdown);
         const location = headers.filename || `/client${pageFilename}/${filename}`;
-        const contents = (0, parseMarkDown_js_1.getContents)(markdown);
+        const contents = (0, parseMarkDown_mjs_1.getContents)(markdown);
         if (title == null || title === '') {
             throw new Error(`docs-infra: Missing title in the page: ${location}\n`);
         }
@@ -80,7 +80,7 @@ function prepareMarkdown(config) {
                     `);
         }
         const toc = [];
-        const render = (0, parseMarkDown_js_1.createRender)({
+        const render = (0, parseMarkDown_mjs_1.createRender)({
             headingHashes,
             toc,
             userLanguage,

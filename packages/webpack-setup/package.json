@@ -1,0 +1,20 @@
+{
+  "name": "webpack-setup",
+  "version": "1.0.0",
+  "main": "webpack.config.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build-client":"webpack --config ./webpack.config.js --watch",
+    "watch":"webpack --watch",
+    "server":"node server.js",
+    "start":"webpack serve --progress",
+    "build":"webpack"
+  },
+  "devDependencies":{
+     "webpack-cli": "^6.0.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

@@ -110,7 +110,7 @@ packages.forEach((pkg) => {
 });
 async function Loader() {
     const englishFilepath = this.resourcePath;
-    const englishFilename = (0, path_1.basename)(englishFilepath, '.md');
+    const englishFilename = (0, path_1.basename)(englishFilepath, '.mdx');
     console.log(englishFilename);
     const files = await readdir((0, path_1.dirname)(englishFilepath)); // returns all files inside the blog directory
     // console.log('files to be parse: ',files);
@@ -141,7 +141,7 @@ async function Loader() {
         .replace(/\\/g, '/');
     // console.log('this is the pagefilename:  ',pageFilename);
     const { docs } = (0, prepareMarkdown_js_1.default)({ pageFilename, translations, componentPackageMapping });
-    const { allBlogPost, tagInfo, } = getAllBlogPost();
+    // const { allBlogPost, tagInfo, } = getAllBlogPost();
     //     const transformed = `
     //         export const docs = ${JSON.stringify(docs, null, 2)};
     //      export const allPost =  ${JSON.stringify(allBlogPost)};

@@ -13,8 +13,8 @@ function resolvePath(sourcePath, currentFile, opts) {
 
 const alias = {
   '@treasury': path.resolve(__dirname, 'packages/client/src/mui-treasury/layout-core-v5/'),
-  '@lib': path.resolve(__dirname, 'packages/src/components/lib/'),
-  '@routes': path.resolve(__dirname, 'packages/src/routes/'),
+  '@lib': path.resolve(__dirname, 'packages/client/src/components/lib/'),
+  '@routes': path.resolve(__dirname, 'packages/client/src/routes/'),
   '@loader/marking': path.resolve(__dirname, 'packages/extractorfile/index.js'),
   '@treasury-center': path.resolve(__dirname, 'packages/client/src/mui-treasury/'),
   '@client': path.resolve(__dirname, 'packages/client/src'),  // Alias for the client folder
@@ -26,12 +26,16 @@ const alias = {
 //   require.resolve('@babel/runtime-corejs2/package.json')
 // );
 
-module.exports = {
+module.exports = function(api) {
+ const isDev = api.env('development');
+  const isTest = api.env('test');
+  api.cache(true);
+  return {
   presets: [
     [
       '@babel/preset-env', // ECMAScript features
       {
-         targets: '> 0.25%, not dead',
+         targets: isTest ? { node: 'current' } :  '> 0.25%, not dead',
          useBuiltIns: "usage",
          corejs: 3
       },
@@ -44,8 +48,18 @@ module.exports = {
     ],
     '@babel/preset-typescript', // TypeScript support
   ],
+  "sourceMaps": true,
   plugins: [
-    ["@babel/plugin-transform-runtime", { corejs:3, regenerator: true }], // ✅ Correct placement
+     require.resolve('react-refresh/babel'),
+    ["@babel/plugin-transform-runtime", {
+       corejs:false, 
+       helpers:true,
+       regenerator: true,
+       useESMudules: !isTest, 
+      }], // ✅ Correct placement
+       '@babel/plugin-syntax-dynamic-import',
+        ['@babel/plugin-proposal-decorators', { legacy: true }],
+        ['@babel/plugin-proposal-class-properties', { loose: true }],
     [
       'babel-plugin-module-resolver',
       {
@@ -57,7 +71,7 @@ module.exports = {
         extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       },
     ],
-  ],
+  ].filter(Boolean),
   ignore: [/@babel[\\|/]runtime/], // Fix for Windows issue
   env: {
     production: {
@@ -68,3 +82,4 @@ module.exports = {
     },
   },
 };
+}

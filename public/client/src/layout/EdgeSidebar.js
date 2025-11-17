@@ -131,6 +131,7 @@ function EdgeSideBar(props) {
                         }, children: "A" }), (0, jsx_runtime_1.jsx)(material_2.List, { sx: { bgcolor: 'inherit' }, children: (0, jsx_runtime_1.jsx)(ListSubheader_1.default, { inset: true, sx: { bgcolor: 'inherit' }, children: "Management" }) }), (0, jsx_runtime_1.jsx)(material_1.ButtonGroup, { sx: {
                             display: 'flex',
                             flexGrow: 1,
+                            align: 'selft',
                             flexDirection: 'column',
                             justifyContent: 'center',
                             alignItems: 'center',

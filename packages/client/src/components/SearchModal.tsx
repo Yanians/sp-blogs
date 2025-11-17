@@ -36,8 +36,10 @@ const SearchModal = ({ open, onClose }:{open:boolean;onClose:()=> void,}): React
   const navigate = useNavigate();
 
   useEffect(() => {
-    const data = window.__PRELOADED_STATE__ || [];
-    setAllPosts(data);
+    //@ts-ignore
+      const data = window.__PRELOADED_STATE__ || [];
+      setAllPosts(data);
+    
   }, []);
 
   useEffect(() => {

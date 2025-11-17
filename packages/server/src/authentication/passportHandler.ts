@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import passport from 'passport';
 import { generateToken } from './auth';
-// import dotenv from 'dotenv';
-// dotenv.config({path:'../.env.local'});
+import dotenv from 'dotenv';
+dotenv.config({path:'../.env.local'});
 
 export function transformUserForClient(user: any) {
   return {

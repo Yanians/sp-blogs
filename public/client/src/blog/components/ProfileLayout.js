@@ -93,7 +93,6 @@ function Profile({ sSrData }) {
     const Navigate = (0, react_router_dom_1.useNavigate)();
     const theme = (0, styles_1.useTheme)();
     const smDown = (0, system_1.useMediaQuery)(theme.breakpoints.down('md'), { noSsr: true });
-    console.log(name);
     const handleClick = (value) => {
         Navigate(`/blogs/${value}`);
     };

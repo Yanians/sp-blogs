@@ -138,7 +138,7 @@ packages.forEach((pkg) => {
 
   const englishFilepath = this.resourcePath;
 
-  const englishFilename = basename(englishFilepath, '.md');
+  const englishFilename = basename(englishFilepath, '.mdx');
   console.log(englishFilename);
   const files = await readdir(dirname(englishFilepath)); // returns all files inside the blog directory
 // console.log('files to be parse: ',files);
@@ -179,7 +179,7 @@ packages.forEach((pkg) => {
     // console.log('this is the pagefilename:  ',pageFilename);
 
   const { docs } = prepareMarkdown({ pageFilename, translations, componentPackageMapping });
-  const { allBlogPost, tagInfo, } = getAllBlogPost();
+  // const { allBlogPost, tagInfo, } = getAllBlogPost();
 
 
 //     const transformed = `

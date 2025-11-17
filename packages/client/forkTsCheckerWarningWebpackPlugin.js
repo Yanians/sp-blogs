@@ -1,7 +1,7 @@
 
 'use strict';
 
-export const ForkTsCheckerWebpackPlugin = require('./ForkTsCheckerWebpackPlugin');
+export const ForkTsCheckerWebpackPlugin = require('./forkTsCheckerWebpackPlugin');
 
 module.exports = class ForkTsCheckerWarningWebpackPlugin {
   apply(compiler) {

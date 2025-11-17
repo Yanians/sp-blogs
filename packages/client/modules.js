@@ -1,11 +1,4 @@
-// @remove-on-eject-begin
-/**
- * Copyright (c) 2015-present, Facebook, Inc.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-// @remove-on-eject-end
+
 'use strict';
 
 const fs = require('fs');
@@ -25,7 +18,7 @@ function getAdditionalModulePaths(options = {}) {
   if (!baseUrl) {
     return '';
   }
-
+  // console.log('from modules:::::',paths.clientSrc);
   const baseUrlResolved = path.resolve(paths.appPath, baseUrl);
 
   // We don't need to do anything if `baseUrl` is set to `node_modules`. This is
@@ -34,7 +27,7 @@ function getAdditionalModulePaths(options = {}) {
     return null;
   }
 
-  // Allow the user set the `baseUrl` to `appSrc`.
+  // Allow the user set the `baseUrl` to `clientSrc`.
   if (path.relative(paths.clientSrc, baseUrlResolved) === '') {
     return [paths.clientSrc];
   }
@@ -51,7 +44,7 @@ function getAdditionalModulePaths(options = {}) {
   // Otherwise, throw an error.
   throw new Error(
       "Your project's `baseUrl` can only be set to `src` or `node_modules`." +
-        ' Create React App does not support other values at this time.'
+        ' SSR SP-BLOGS does not support other values at this time.'
   );
 }
 
@@ -71,7 +64,7 @@ function getWebpackAliases(options = {}) {
 
   if (path.relative(paths.appPath, baseUrlResolved) === '') {
     return {
-      src: paths.appSrc,
+      src: paths.clientSrc,
     };
   }
 }
@@ -125,8 +118,8 @@ function getModules() {
   }
 
   config = config || {};
+  // console.log('THE VALUE OF CONFIG FROM MODULES:::::',config);
   const options = config.compilerOptions || {};
-
   const additionalModulePaths = getAdditionalModulePaths(options);
 
   return {

@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getAllBlogPost = exports.getBLogPost = exports.getBlogFilePaths = void 0;
-exports.HandleRender = HandleRender;
+exports.HandleRenderClient = HandleRenderClient;
 const tslib_1 = require("tslib");
 const jsx_runtime_1 = require("react/jsx-runtime");
 // NODEJS
@@ -42,6 +42,7 @@ const ALLOWED_TAGS = [
     'LATEST-TRENDS',
     'SERVERSIDE',
 ];
+// let blogCache:any = [];
 const blogdir = path_1.default.join(__dirname, '../../client/src/blog/mdfiles');
 const getBlogFilePaths = (ext = '.md') => {
     return fs_1.default.readdirSync(blogdir).filter(file => file.endsWith(ext)); //it returns an array of filenames
@@ -74,6 +75,7 @@ const getBLogPost = (filePath) => {
 };
 exports.getBLogPost = getBLogPost;
 const getAllBlogPost = () => {
+    //  if (blogCache) return blogCache;
     const filePaths = (0, exports.getBlogFilePaths)();
     const rawBlogPost = filePaths.map((name) => (0, exports.getBLogPost)(name))
         .sort((post1, post2) => {
@@ -100,31 +102,33 @@ const getAllBlogPost = () => {
         allBlogPost, // post with at least a title
         tagInfo,
     };
+    //  return blogCache;
 };
 exports.getAllBlogPost = getAllBlogPost;
 // Generates js file from bundle
-const buildDir = fs_1.default.realpathSync(process.cwd());
-function OptionalDir() {
-    const webpackDir = path_1.default.resolve(buildDir, process.env.BUILD_DIR || '');
+function getCSSStyleTags() {
+    const cssDir = path_1.default.join(__dirname, '../../../public/build/static/css');
+    console.log('SERVERCLIENT css', cssDir);
+    if (!fs_1.default.existsSync(cssDir))
+        return "";
+    const files = fs_1.default.readdirSync(cssDir);
+    const cssFiles = files.filter((file) => file.endsWith(".css"));
+    return cssFiles
+        .map((file) => `<link rel="stylesheet" href="/${file}" crossorigin/>`)
+        .join("\n");
+}
+function getWebpackScriptTags() {
+    const webpackDir = path_1.default.resolve(__dirname, '../../../public/build');
     console.log(webpackDir);
     if (!fs_1.default.existsSync(webpackDir)) {
         return " ";
     }
-    // if(webpackDir = path.resolve(__dirname, "../webpack")){
-    //      if(!fs.existsSync(webpackDir)){
-    //           return webpackDir = path.resolve(__dirname, "../../client/dist/webpack");      
-    //      }    
-    //      webpackDir = path.resolve(__dirname, "../webpack");
-    // }
-    return webpackDir;
-}
-function getWebpackScriptTags() {
-    const typeofDir = OptionalDir();
-    const files = fs_1.default.readdirSync(typeofDir);
+    const files = fs_1.default.readdirSync(webpackDir);
     const jsFiles = files.filter(file => file.endsWith(".js"));
+    console.log(jsFiles);
     return jsFiles.map(file => `<script src="/${file}" defer></script>`).join("\n");
 }
-function HandleRender(req, res) {
+function HandleRenderClient(req, res) {
     const { allBlogPost } = (0, exports.getAllBlogPost)();
     // const preloadedState = {
     //   post:allBlogPost,
@@ -155,7 +159,9 @@ function HandleRender(req, res) {
                     const styleTags = styles.map(({ key, ids, css }) => (`<style name="client_extraction" data-emotion="${key} ${ids.join(" ")}"  nonce="${nonce}">${css}</style>`))
                         .join("");
                     const scriptTags = getWebpackScriptTags(); // optional if you dynamically load chunks
-                    const fullHTML = (0, render_1.renderFullPage)(html, styleTags, scriptTags, allBlogPost);
+                    const cssStyleTags = getCSSStyleTags();
+                    console.log(cssStyleTags);
+                    const fullHTML = (0, render_1.renderFullPage)(html, styleTags, scriptTags, cssStyleTags, allBlogPost);
                     res.status(200).send(fullHTML);
                     callback();
                 },
@@ -168,4 +174,4 @@ function HandleRender(req, res) {
         },
     });
 }
-exports.default = HandleRender;
+exports.default = HandleRenderClient;

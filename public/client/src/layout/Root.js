@@ -76,7 +76,7 @@ function Root(props) {
                     top: "4rem",
                     width: 'auto',
                     //  headerMagnetEnabled:true,
-                }
+                },
             },
         }
     };

@@ -3,7 +3,6 @@ dotenv.config() // ✅ Correct relative to transpiled location
 
 import 'tsconfig-paths/register';
 import path from "path";
-import * as fs from 'fs';
 import os from "node:os";
 
 // third party
@@ -28,20 +27,6 @@ import HandleRender from "./handleRender";
 
 const app = express();
 
-//for debugging
-// app.use(express.urlencoded({ extended: true })); // Facebook sends form-urlencoded
-// app.use((req, res, next) => {
-//   console.log(`[${req.method}] ${req.url}`);
-//   next();
-// });
-
-app.use((req, res, next) => {
-  res.on('finish', () => {
-    console.log(`${req.method} ${req.originalUrl} -> ${res.getHeader('Content-Type')}`);
-  });
-  next();
-});
-
 app.use(compression());
 app.use(passport.initialize());
 app.use('/api',apiRoute);
@@ -53,20 +38,20 @@ app.use('/api',apiRoute);
       "svg",
     ];
 
-const buildDir = path.resolve(process.cwd(), process.env.BUILD_DIR || 'build');
+// build frontend
 
-console.log(buildDir);
+const buildDir = path.resolve(__dirname, '../../../public/build');
+const cssBuildDir = path.resolve(__dirname, '../../../public/build/static/css');
 
-// app.use(express.static(clientBuildPath));
 app.use(express.static(buildDir));
+app.use(express.static(cssBuildDir));
 
 staticDirs.forEach(dir => {
-  console.log(process.env.PUBLIC_URL+dir)
-  app.use(express.static(path.resolve(process.cwd(), process.env.PUBLIC_URL+dir), { index: false }));
+  app.use(express.static(path.resolve(__dirname,'../../static/images/'+dir), { index: false }));
 });
 
 app.get("/favicon.ico", (req, res) => {
-  res.sendFile(path.resolve(__dirname, "../public/favicon.ico"));
+  res.sendFile(path.resolve('/favicon.ico'));
 });
 
 // /^(?!\/api).+/
@@ -75,7 +60,6 @@ app.get('*', (req: Request, res: Response, next) => {
    if (accept.includes('text/html')) {
     return HandleRender(req, res);
   }
-
 // For non-HTML (e.g., .js, .css), let it 404 or fall back to static
   next();
 });

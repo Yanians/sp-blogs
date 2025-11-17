@@ -1,0 +1,118 @@
+const path = require('path');
+const paths = require('./configEnv');
+const webpack = require('webpack');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
+const getClientEnvironment = require('./environment');
+const TerserPlugin = require('terser-webpack-plugin');
+const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
+const env = getClientEnvironment(paths.publicUrlOrPath.slice(0, -1));
+
+const isProduction = process.env.NODE_ENV === 'production';
+const isDevelopment = process.env.NODE_ENV === 'development';
+module.exports = {
+  // console.log('from development ',webpackEnv)
+    mode:'development',
+   entry:'./packages/client/src/portfolio/index.tsx',
+  output: {
+    path: paths.appPortfolio,
+    filename:'[name].js',
+    publicPath:paths.publicUrlOrPath,
+  },
+   devtool:'source-map',
+   resolve: {
+     extensions: ['.tsx', '.ts', '.js', '.jsx'],
+          alias: {
+            // Example alias if you want
+            '@': path.resolve(__dirname, 'src'),
+          },
+  },
+
+   module: {
+    rules: [
+      // Typescript + React JSX
+      {
+        test: /\.[jt]sx?$/,
+        exclude: /node_modules/,
+        use: {
+          loader: 'babel-loader',
+          options: {
+            presets: [
+              '@babel/preset-env',
+              '@babel/preset-react',
+              '@babel/preset-typescript',
+            ],
+            plugins: [
+              !isProduction && require.resolve('react-refresh/babel'),
+            ].filter(Boolean),
+          },
+        },
+      },
+
+      // CSS handling
+      {
+        test: /\.css$/,
+        use: ['style-loader','css-loader','postcss-loader'], // if you have postcss.config.js,
+      },
+
+      // SVG as React Component + file-loader fallback
+      {
+        test: /\.svg$/,
+        issuer: /\.[jt]sx?$/,
+        use: [
+          '@svgr/webpack',
+          {
+            loader: 'file-loader',
+            options: {
+              name: 'static/media/[name].[hash].[ext]',
+            },
+          },
+        ],
+      },
+
+      // Static assets: images, fonts, etc
+      {
+        test: /\.(png|jpg|jpeg|gif|woff|woff2|eot|ttf|otf)$/,
+        type: 'asset/resource',
+        generator: {
+          filename: 'static/media/[name].[hash][ext]',
+        },
+      },
+    ],
+  },
+
+  plugins: [
+    new ReactRefreshWebpackPlugin(),
+    new webpack.DefinePlugin(env.stringified),
+    new HtmlWebpackPlugin({
+      template: path.resolve(__dirname,'public','index.html'), // will inject build output here
+      inject: 'body',
+    })
+  ],
+
+  optimization: {
+    minimize: true,
+    minimizer: [
+        new TerserPlugin({
+          parallel: true,
+        }),
+        new CssMinimizerPlugin(),
+    ],
+    splitChunks: {
+      chunks: 'all',
+    },
+    runtimeChunk: 'single',
+  },
+
+  devServer: {
+      static: {
+        directory:paths.appPortfolio,
+      },
+      historyApiFallback: true,
+      compress:true,
+      hot:true,
+      port: 3001,
+      open:true,
+    }
+ };

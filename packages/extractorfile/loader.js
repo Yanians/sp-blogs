@@ -209,6 +209,7 @@ const data = Loader().then((result)=>{
    }
 });
 
+console.log('from loader.js:::::::::',data);
 export default data;
 
 

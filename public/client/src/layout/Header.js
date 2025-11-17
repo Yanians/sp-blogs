@@ -12,7 +12,6 @@ const layout_core_v5_1 = require("../mui-treasury/layout-core-v5");
 const material_1 = require("@mui/material");
 const utils_1 = require("../utils");
 const HeaderTabs_1 = tslib_1.__importDefault(require("../components/HeaderTabs"));
-const BlogSearch_1 = tslib_1.__importDefault(require("../components/searchComponents/BlogSearch"));
 const Newspaper_1 = tslib_1.__importDefault(require("@mui/icons-material/Newspaper"));
 const Box_1 = tslib_1.__importDefault(require("@mui/material/Box"));
 const Menu_1 = tslib_1.__importDefault(require("@mui/icons-material/Menu"));
@@ -28,6 +27,7 @@ const styles_1 = require("@mui/material/styles");
 const brandingTheme_1 = require("../utils/brandingTheme");
 const styles_2 = require("@mui/material/styles");
 const WithTextStyles_1 = tslib_1.__importDefault(require("../components/lib/WithTextStyles"));
+const dataProvider_1 = require("../blog/dataProvider");
 // import SocialLoginButton from '../utils/helpers/SocialLoginButton';
 const TextHeader = WithTextStyles_1.default;
 const HeaderButton = WithTextStyles_1.default;
@@ -41,7 +41,7 @@ exports.pages = [
         link: [
             { name: '/home' },
             { name: '/blogs' },
-            { name: '/management' },
+            { name: '/documentation' },
         ]
     }
 ];
@@ -65,7 +65,9 @@ const tabMenu = [
         icon: (0, jsx_runtime_1.jsx)(Article_1.default, { fontSize: 'small' }),
     }
 ];
-function Headers({ sSrData, onLogout }) {
+function Headers({ onLogout }) {
+    const SsrData = (0, dataProvider_1.useDataContext)();
+    // console.log("from Header SsRdata:  ",SsrData);
     const navigate = (0, react_router_dom_1.useNavigate)();
     const { user, login } = (0, AuthContext_1.UseAuth)();
     const { state: { leftEdgeSidebar, rightEdgeSidebar }, toggleLeftSidebarOpen, toggleRightSidebarOpen, } = (0, layout_core_v5_1.useLayoutCtx)();
@@ -170,7 +172,7 @@ function Headers({ sSrData, onLogout }) {
                                 openLeft ? setOpen(!open) : handleLeftSibarOpen();
                             }, textContent: (0, jsx_runtime_1.jsx)(Menu_1.default, { fontSize: "small", color: 'inherit' }) })) }), (0, jsx_runtime_1.jsx)(TextHeader, { sx: { flexGrow: 1 }, noWrap: true, color: 'success', platino: true, mui: true, variant: 'h6', types: 'typography', textContent: "SP-Blogs" }), (0, jsx_runtime_1.jsx)(TabsModified, { mui: true, gadget: true, textContent: (0, jsx_runtime_1.jsx)(HeaderTabs_1.default, { value: setStateTabs, onChange: handleChangeTabs, tabs: tabMenu.map((item, index) => {
                                 return ((0, jsx_runtime_1.jsx)(Tab_1.default, { iconPosition: 'top', label: item.name, icon: item.icon }, index + 1));
-                            }) }) }), (0, jsx_runtime_1.jsx)(Box_1.default, { sx: { flexGrow: 1 } }), (0, jsx_runtime_1.jsx)(ToggleButton_1.default, { willOpen: onOpen }), (0, jsx_runtime_1.jsx)(BlogSearch_1.default, { sSrData: sSrData, open: isOpen, onClose: onClose }), (0, jsx_runtime_1.jsx)(Box_1.default, { sx: { flexGrow: 1 } }), (0, jsx_runtime_1.jsx)(material_1.ButtonGroup
+                            }) }) }), (0, jsx_runtime_1.jsx)(Box_1.default, { sx: { flexGrow: 1 } }), (0, jsx_runtime_1.jsx)(ToggleButton_1.default, { willOpen: onOpen }), (0, jsx_runtime_1.jsx)(Box_1.default, { sx: { flexGrow: 1 } }), (0, jsx_runtime_1.jsx)(material_1.ButtonGroup
                     // color={lightTheme.palette.mode === 'dark' ? "primary" : "secondary"}
                     , { 
                         // color={lightTheme.palette.mode === 'dark' ? "primary" : "secondary"}

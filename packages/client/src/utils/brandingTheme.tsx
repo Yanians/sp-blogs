@@ -12,7 +12,6 @@ declare module '@mui/material/styles' {
   interface Theme {
     applyDarkStyles: ApplyDarkStyles;
   }
-}
 
 // declare module '@mui/material/styles' {
 //   interface Theme {
@@ -29,7 +28,6 @@ declare module '@mui/material/styles' {
 //   }
 // }
 
-declare module '@mui/material/styles/createPalette' {
   interface ColorRange {
     50: string;
     100: string;
@@ -86,7 +84,6 @@ declare module '@mui/material/SvgIcon' {
       xl3: true;
       xl4: true;
     }
-
 }
 
 declare module '@mui/material/Chip' {
@@ -125,8 +122,7 @@ declare module '@mui/material/Button' {
   }
 }
 
-
-declare module '@mui/material/styles/createTypography' {
+declare module '@mui/material/styles' {
   interface TypographyOptions {
     fontWeightSemiBold?: number;
     fontWeightExtraBold?: number;
@@ -142,10 +138,9 @@ declare module '@mui/material/styles/createTypography' {
   }
 }
 
-
 declare module '@mui/material/styles' {
 
-   interface Theme {
+interface Theme {
     applyDarkStyles: ApplyDarkStyles;
     status?:{
       danger?:string,
@@ -1712,7 +1707,6 @@ export function getThemedComponents(): ThemeOptions {
   };
 }
 
-
 export function getThemedComponent(theme: Theme): { components: Theme['components'] } {
   return {
     components: {
@@ -2235,7 +2229,6 @@ export function getThemedComponent(theme: Theme): { components: Theme['component
     },
   };
 }
-
 
 export const brandingDarkThemes = createTheme({
   ...getDesignTokens('dark'),

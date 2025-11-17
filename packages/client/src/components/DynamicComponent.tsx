@@ -32,7 +32,10 @@ const generateRoutes = (entries: FileEntry[] = [], basePath = ''): React.JSX.Ele
 
 const DynamicComponent = ({ componentPath }: { componentPath: string }) => {
   // Use React.lazy to dynamically import the component
+  console.log("component path: ", componentPath);
   const Component = lazy(() => import(/* webpackInclude: /\.tsx$/ */ `${componentPath}`));
+
+  console.log("Dynamic component: ",Component);
 
   return (
     <Suspense fallback={<div>Loading...</div>}>

@@ -133,9 +133,11 @@ function BlogsOverview(props:any){
     const { blogsId, name, profile, } = useParams();
     const theme = useTheme();
     const smDown = useMediaQuery(theme.breakpoints.down('sm'),{noSsr:true,})
-        if(name){
-          return <Outlet />
-        }
+
+    if(name){
+      return <Outlet />
+    }
+
     return (
             <Background>
               <Box 
@@ -204,7 +206,7 @@ function BlogsOverview(props:any){
                                                 srcSet={`${authored[slugify(post.authors.find((author:any)=>author))].avatar}?s=${32 * 2} 2x`}
                                             />
                                   </Box> 
-
+                                       
                                   <Box sx={{ gridColumn:1}} component="div">
                                     {/* <Stack direction={'column'} spacing={1}> */}
                                         <Description gadget variant='h4'  color='inherit'  types='typography' textContent={post.description} />
@@ -256,4 +258,4 @@ function BlogsOverview(props:any){
 
 const defaultTheme = createTheme();
 
-export default withStyles({}, { defaultTheme})(BlogsOverview)
+export default withStyles({}, { defaultTheme})(BlogsOverview);

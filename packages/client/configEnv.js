@@ -2,22 +2,23 @@
 
 const path = require('path');
 const fs = require('fs');
+const getPublicUrlOrPath = require('./publicUrlOrPath');
 
-// const appDirectory = require('./environment');
-// import getPublicUrlOrPath  from './global';
-const   getPublicUrlOrPath = require('./publicUrlOrPath');
+// const appDirectory = fs.realpathSync(process.cwd());
+const appDirectory = path.resolve(__dirname, '..','..');
 
-const appDirectory = fs.realpathSync(process.cwd());
-
-const resolveApp = relativePath => path.resolve(appDirectory, relativePath);
+console.log('FROM configENV:::::::::::',appDirectory);
+const resolverPath = relativePath => path.resolve(appDirectory, relativePath);
 
 const publicUrlOrPath = getPublicUrlOrPath(
   process.env.NODE_ENV === 'development',
-  require(resolveApp('./package.json')).homepage,
-  process.env.PUBLIC_URL
+  require(resolverPath('package.json')).homepage,
+  process.env.PUBLIC_PATH
 );
 
-const buildPath = process.env.BUILD_PATH || 'build';
+console.log('FROM publicUrlOrPath:::::',publicUrlOrPath);
+
+// const buildPath = process.env.TRIAL_BUILD_PATH || 'build';
 
 const moduleFileExtensions = [
   "web.mjs",
@@ -33,7 +34,7 @@ const moduleFileExtensions = [
   "jsx",
 ];
 
-const resolveModule = (resolveFn, filePath) => {
+const resolverModule = (resolveFn, filePath) => {
   const extension = moduleFileExtensions.find(extension =>
     fs.existsSync(resolveFn(`${filePath}.${extension}`))
   );
@@ -53,38 +54,31 @@ function readEnvFile(file, type){
     return fs.readFileSync(file);
 };
 
-// function getHttpsConfig() {
-//   const { SSL_CRT_FILE, SSL_KEY_FILE, HTTPS } = process.env;
-//   const isHttps = HTTPS === 'true';
-
-//   if (isHttps && SSL_CRT_FILE && SSL_KEY_FILE) {
-//     const crtFile = path.resolve(paths.appPath, SSL_CRT_FILE);
-//     const keyFile = path.resolve(paths.appPath, SSL_KEY_FILE);
-//     const config = {
-//       cert: readEnvFile(crtFile, 'SSL_CRT_FILE'),
-//       key: readEnvFile(keyFile, 'SSL_KEY_FILE'),
-//     };
-
-//     validateKeyAndCerts({ ...config, keyFile, crtFile });
-//     return config;
-//   }
-//   return isHttps;
-// }
-
+// we are in the root SP-BLOGS folder
 module.exports = {
-           dotenv: resolveApp('.env'),
-        clientSrc: resolveApp('packages/client/src'),
-          appPath: resolveApp('.'),
-   appPackageJson: resolveApp('package.json'),
-      appJsConfig: resolveApp('jsconfig.json'),
-       proxySetup: resolveApp('packages/client/src/setupProxy.js'),
-      appTsConfig: resolveApp('packages/client/tsconfig.json'),
-   appNodeModules: resolveApp('node_modules'),
-         appIndex: resolveModule(resolveApp, 'packages/client/src/index'),
-         imageDir: resolveApp('src/public/static/images/'),
-  appWebpackCache: resolveApp('node_modules/.cache'),
-         appBuild: resolveApp(buildPath),
-appTsBuildInfoFile: resolveApp('packages/client/node_modules/.cache/tsconfig.tsbuildinfo'),
+           dotenv: resolverPath('.env'),
+       trialIndex: resolverModule(resolverPath, 'packages/trialClient/src/index'),
+         trialSrc: resolverPath('packages/trialClient/src'),
+       trialHhtml: resolverPath('packages/trialClient/template/index.html'),
+       trialBuild: resolverPath('packages/trialClient/public'),
+        clientSrc: resolverPath('packages/client/src'),
+          appPath: resolverPath('.'),
+        appPublic: resolverPath('public'),
+          appDist: resolverPath('dist'),
+     appPortfolio: resolverPath('dist'),
+ trialPackageJson: resolverPath('packages/trialClient/package.json'),
+   appPackageJson: resolverPath('package.json'),
+      appJsConfig: resolverPath('jsconfig.json'),
+       proxySetup: resolverPath('packages/client/src/setupProxy.js'),
+      appTsConfig: resolverPath('tsconfig.json'),
+    trialLockJson: resolverPath('package-lock.json'),
+   appNodeModules: resolverPath('node_modules'),
+         appIndex: resolverModule(resolverPath, 'packages/client/src/index'),
+         imageDir: resolverPath('packages/client/src/public/static/images/'),
+       trialCache: resolverPath('packages/trialClient/node_modules/.cache'),
+  appWebpackCache: resolverPath('node_modules/.cache'),
+         appBuild: resolverPath('public/build'),
+appTsBuildInfoFile: resolverPath('node_modules/.cache/tsconfig.tsbuildinfo'),
 moduleFileExtensions,
  publicUrlOrPath,
 };
